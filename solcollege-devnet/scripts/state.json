@@ -1,0 +1,32 @@
+{
+ "program": "5KN8JbNvmxriaGcuB1SnLjqFWekvY7Qt9Lebk187mLC4",
+ "ammConfig": "Ez7io3fPrW4xsfdxyyjY9AEvHTs3VSMm9fHgLxqdjpJR",
+ "pool": "4hAFVdJ94CNdSREjn376gCqbvKZ6UR8NGTnc7BsVaN3e",
+ "token0Mint": "So11111111111111111111111111111111111111112",
+ "token1Mint": "8i2keWjdoHm1ZHzSqkrSXUHxRW1nxmhQZEitnmBAz5hb",
+ "token0Vault": "5TCQb4QuAnMf6yC8KQ3GVG8zMQ13cmKzut59GaPGENHs",
+ "token1Vault": "4As7dcD7FVYeiqVBLBfdzQe9aN9C92qtE291rAYZzL9F",
+ "observation": "gvBvG7Z1t5Ce5HTyfJhhw1L9eEKULs4Ao8qVU4ZW8jk",
+ "tickArrayBitmapExtension": "D6WExsPVne5QEmXMoRsGGeuTRFqFBFPYR11kcEznUBX7",
+ "tickSpacing": 60,
+ "tickArrays": [
+  -25200,
+  -21600,
+  -14400
+ ],
+ "poolCreator": "81FChLcmgs2ZPHWpWJHBLEM6crtXTd9NCAKux2hvBC68",
+ "seedPosition": {
+  "lo": -24060,
+  "hi": -14160,
+  "nft": "4eif1w8qXECmSGjDa83y9rU86Gy3YXTL6fffbdmKkrrA"
+ },
+ "studentPosition": {
+  "lo": -19860,
+  "hi": -18060,
+  "nft": "CXBCCJbvJxBV2S3JC3SB38K2gLMkvG578w9f2mnNA52F"
+ },
+ "limitOrder": {
+  "order": "DeFceeKc7a4SbmadXrB2CTGvwGCaG2roz32K9Kvf4SfX",
+  "tick": -18900
+ }
+}

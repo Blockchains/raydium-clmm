@@ -21,9 +21,11 @@ solana_security_txt::security_txt! {
     auditors: "https://github.com/raydium-io/raydium-docs/blob/master/audit/OtterSec%20Q3%202022/Raydium%20concentrated%20liquidity%20(CLMM)%20program.pdf"
 }
 
-#[cfg(feature = "devnet")]
+#[cfg(feature = "solcollege-devnet")]
+declare_id!("5KN8JbNvmxriaGcuB1SnLjqFWekvY7Qt9Lebk187mLC4");
+#[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
 declare_id!("DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH");
-#[cfg(not(feature = "devnet"))]
+#[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
 declare_id!("CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK");
 
 pub mod admin {
@@ -35,42 +37,52 @@ pub mod admin {
         "CLMM_LOCALNET_ADMIN",
         "the `localnet` feature needs CLMM_LOCALNET_ADMIN=<admin pubkey> at build time (run `yarn test:local-admin`)"
     ));
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRayqG9RXYi8WHgWEmRQGrUWRWbhjYWYkCRJDd6JBBak");
-    #[cfg(all(not(feature = "devnet"), not(feature = "localnet")))]
+    #[cfg(all(not(feature = "devnet"), not(feature = "localnet"), not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("GThUX1Atko4tqhN2NaiTazWSeFWMuiUvfFnyJyUghFMJ");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 pub mod limit_order_admin {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRaypkxM96mjYYnqMmuYjsSL3stHxLf1CvYuTcqxUaav");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("Ray8HHtixhL9zvnokMyELCVGp622PDPJj96zcVC9RWp");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 pub mod collect_lamports {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRay9ncC4JVKemPgT4FBaAV2wyTK21CUa7reZKgKdE9B");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("Ray9LdYRLXsHzL8pr3Ceahfiz8MsS2pZagzHo1ckdfJ");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 pub mod fund_fee_owner {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRayDktajVnqaNPyuYATWmZXyiJkdXpmUPdBYEapgaLY");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("FundHfY8oo8J9KYGyfXFFuQCHe7Z1VBNmsj84eMcdYs4");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 pub mod protocol_fee_owner {
     use super::{pubkey, Pubkey};
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("DRayDktajVnqaNPyuYATWmZXyiJkdXpmUPdBYEapgaLY");
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ID: Pubkey = pubkey!("projjosVCPQH49d5em7VYS7fJZzaqKixqKtus7yk416");
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ID: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 #[program]

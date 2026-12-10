@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raydium CLMM on Devnet · Sol.College</title>
+<meta name="description" content="Swap, open concentrated-liquidity positions and place limit orders on Sol.College's own Devnet deployment of Raydium's concentrated liquidity AMM (CLMM).">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="center">
+    <h1>Raydium CLMM on Devnet</h1>
+    <p class="sub">Raydium's concentrated liquidity AMM, deployed by Sol.College on Solana Devnet. <a href="/explore/raydium-clmm/">Read the lesson</a></p>
+  </header>
+  <section class="card">
+    <h2>SOL / scUSDC pool</h2>
+    <dl class="grid">
+      <dt>Price</dt><dd data-testid="price" class="mono">loading…</dd>
+      <dt>Current tick</dt><dd data-testid="tick" class="mono">…</dd>
+      <dt>Active liquidity</dt><dd data-testid="liquidity" class="mono">…</dd>
+      <dt>SOL in vault</dt><dd data-testid="vault-sol" class="mono">…</dd>
+      <dt>scUSDC in vault</dt><dd data-testid="vault-usdc" class="mono">…</dd>
+      <dt>Fee · tick spacing</dt><dd class="mono" data-testid="fee">…</dd>
+    </dl>
+    <p class="small break">Program <a id="prog-link" class="mono"></a> · pool <a id="pool-link" class="mono"></a></p>
+  </section>
+  <section class="card" id="wallet-card">
+    <div id="connect-area" class="center"><button id="connect" class="btn">Connect Wallet</button><div id="wallet-list" class="list" hidden></div></div>
+    <div id="account" hidden>
+      <dl class="grid"><dt>Wallet</dt><dd class="mono break" data-testid="wallet"></dd><dt>SOL</dt><dd class="mono" data-testid="bal-sol"></dd><dt>scUSDC</dt><dd class="mono" data-testid="bal-usdc"></dd></dl>
+      <p class="small">Needs Devnet SOL: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>. Get scUSDC by swapping SOL below.</p>
+    </div>
+  </section>
+  <section class="card" id="swap-card" hidden>
+    <h2>1 · Swap</h2>
+    <div class="seg" role="group" aria-label="Swap direction">
+      <button id="dir-sol" class="segbtn on">SOL → scUSDC</button><button id="dir-usdc" class="segbtn">scUSDC → SOL</button>
+    </div>
+    <label class="field"><span id="swap-unit">You pay (SOL)</span><input id="swap-amt" aria-label="Swap amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <p class="small" data-testid="quote" id="quote">Enter an amount to see the quote.</p>
+    <button id="swap" class="btn wide">Swap (1% max slippage)</button>
+  </section>
+  <section class="card" id="lp-card" hidden>
+    <h2>2 · Open a concentrated position</h2>
+    <p class="small">Your liquidity only works, and only earns the 0.25% fee, while the price is inside the range you pick. A narrower range gives more liquidity for the same SOL. The position is a Token-2022 NFT in your wallet.</p>
+    <label class="field"><span>SOL to deposit</span><input id="lp-amt" aria-label="Position SOL amount" inputmode="decimal" placeholder="e.g. 0.02" autocomplete="off"></label>
+    <label class="field"><span>Range: ± percent around the price</span><input id="lp-range" aria-label="Range percent" inputmode="decimal" placeholder="e.g. 10" autocomplete="off"></label>
+    <p class="small" id="lp-quote" data-testid="lp-quote">Enter an amount and a range to see the ticks and the matching scUSDC.</p>
+    <button id="open-pos" class="btn wide">Open position</button>
+  </section>
+  <section class="card" id="pos-card" hidden>
+    <h2>3 · Your positions</h2>
+    <div id="positions" data-testid="positions"><p class="small">No positions in this pool yet.</p></div>
+  </section>
+  <section class="card" id="lo-card" hidden>
+    <h2>4 · Limit order: sell SOL at a price</h2>
+    <p class="small">The order sits on one tick above the current price. When a swap pushes the price through that tick, your SOL is sold at exactly that tick's price, with no fee. Withdraw to collect the scUSDC and any unsold SOL.</p>
+    <label class="field"><span>SOL to sell</span><input id="lo-amt" aria-label="Limit order SOL amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <label class="field"><span>Sell price (scUSDC per SOL)</span><input id="lo-price" aria-label="Limit order price" inputmode="decimal" placeholder="e.g. 155" autocomplete="off"></label>
+    <p class="small" id="lo-quote" data-testid="lo-quote">Enter an amount and a price above the market.</p>
+    <button id="open-lo" class="btn wide">Place limit order</button>
+    <div id="orders" data-testid="orders"></div>
+  </section>
+  <section class="card"><h2>Status</h2><p data-testid="status" id="status" class="break small">Ready.</p></section>
+  <footer class="center small">Devnet only. Transactions are built from the program's IDL with @coral-xyz/anchor 0.32.1 and @solana/web3.js 1.98.4; quotes are simulations of the exact transaction. Source: <a href="https://github.com/Blockchains/raydium-clmm/tree/sol-college-devnet/solcollege-devnet">Blockchains/raydium-clmm</a>.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

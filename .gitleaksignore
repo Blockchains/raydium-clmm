@@ -1,0 +1,7 @@
+# Public Solana addresses (mints/vaults) under keys named token*: not secrets
+solcollege-devnet/app/src/deployment.json:generic-api-key:6
+solcollege-devnet/app/src/deployment.json:generic-api-key:7
+solcollege-devnet/app/src/deployment.json:generic-api-key:8
+solcollege-devnet/scripts/state.json:generic-api-key:6
+solcollege-devnet/scripts/state.json:generic-api-key:7
+solcollege-devnet/scripts/state.json:generic-api-key:8
